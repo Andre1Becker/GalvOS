@@ -288,6 +288,7 @@ def _candidate_score(
     ports: set[Point],
     blocked_segments: list[Segment],
     blocked_points: set[Point],
+    blocked_boxes: list[tuple[Decimal, Decimal, Decimal, Decimal]],
     prior: list[RouteResult],
 ) -> tuple[int, Decimal]:
     conflicts = 0
@@ -308,6 +309,9 @@ def _candidate_score(
             _point_on_segment(point, segment) and point not in ports
             for point in blocked_points
         )
+        conflicts += sum(
+            segment_intersects_box(segment, box) for box in blocked_boxes
+        )
     length = sum(abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in segments)
     return conflicts, length
 
@@ -317,10 +321,13 @@ def _detour_segment(
     ports: set[Point],
     blocked_segments: list[Segment],
     blocked_points: set[Point],
+    blocked_boxes: list[tuple[Decimal, Decimal, Decimal, Decimal]],
     prior: list[RouteResult],
 ) -> tuple[Segment, ...]:
     direct = (segment,)
-    direct_score = _candidate_score(direct, ports, blocked_segments, blocked_points, prior)
+    direct_score = _candidate_score(
+        direct, ports, blocked_segments, blocked_points, blocked_boxes, prior
+    )
     if direct_score[0] == 0:
         return direct
     start, end = segment
@@ -345,7 +352,7 @@ def _detour_segment(
                 if piece is not None
             )
             conflicts, length = _candidate_score(
-                pieces, ports, blocked_segments, blocked_points, prior
+                pieces, ports, blocked_segments, blocked_points, blocked_boxes, prior
             )
             candidates.append((conflicts, length, pieces))
             for start_direction in (-1, 1):
@@ -388,6 +395,7 @@ def _detour_segment(
                         ports,
                         blocked_segments,
                         blocked_points,
+                        blocked_boxes,
                         prior,
                     )
                     candidates.append(
@@ -426,6 +434,7 @@ def _detour_segment(
                 ports,
                 blocked_segments,
                 blocked_points,
+                blocked_boxes,
                 prior,
             )
             candidates.append((local_conflicts, local_length, local_pieces))
@@ -439,17 +448,19 @@ def _detour_route(
     blocked_segments: list[Segment],
     blocked_points: set[Point],
     prior: list[RouteResult],
+    blocked_boxes: list[tuple[Decimal, Decimal, Decimal, Decimal]] | None = None,
 ) -> RouteResult:
+    blocked_boxes = blocked_boxes or []
     segments: list[Segment] = []
     for segment in route.segments:
         segments.extend(
             _detour_segment(
-                segment, ports, blocked_segments, blocked_points, prior
+                segment, ports, blocked_segments, blocked_points, blocked_boxes, prior
             )
         )
     normalized = tuple(sorted(set(segments)))
     conflicts, _ = _candidate_score(
-        normalized, ports, blocked_segments, blocked_points, prior
+        normalized, ports, blocked_segments, blocked_points, blocked_boxes, prior
     )
     return RouteResult(
         route.net,
@@ -466,6 +477,7 @@ def route_tree(
     *,
     blocked_segments: list[Segment] | None = None,
     blocked_points: set[Point] | None = None,
+    blocked_boxes: list[tuple[Decimal, Decimal, Decimal, Decimal]] | None = None,
 ) -> RouteResult:
     """Create a deterministic orthogonal trunk for one net's label ports."""
     unique = sorted(set(ports))
@@ -473,6 +485,7 @@ def route_tree(
         return RouteResult(net, (), frozenset(), 0)
     blocked_segments = blocked_segments or []
     blocked_points = blocked_points or set()
+    blocked_boxes = blocked_boxes or []
     port_set = set(unique)
     ys = sorted({point[1] for point in unique})
     xs = sorted({point[0] for point in unique})
@@ -500,7 +513,12 @@ def route_tree(
                 junctions.add((point[0], trunk_y))
         normalized = tuple(sorted(set(segments)))
         conflicts, length = _candidate_score(
-            normalized, port_set, blocked_segments, blocked_points, prior
+            normalized,
+            port_set,
+            blocked_segments,
+            blocked_points,
+            blocked_boxes,
+            prior,
         )
         choices.append((conflicts, length, 0, trunk_y, normalized, frozenset(junctions)))
 
@@ -520,7 +538,12 @@ def route_tree(
                 junctions.add((trunk_x, point[1]))
         normalized = tuple(sorted(set(segments)))
         conflicts, length = _candidate_score(
-            normalized, port_set, blocked_segments, blocked_points, prior
+            normalized,
+            port_set,
+            blocked_segments,
+            blocked_points,
+            blocked_boxes,
+            prior,
         )
         choices.append((conflicts, length, 1, trunk_x, normalized, frozenset(junctions)))
 
@@ -530,7 +553,12 @@ def route_tree(
         if not route.conflicts:
             break
         detoured = _detour_route(
-            route, port_set, blocked_segments, blocked_points, prior
+            route,
+            port_set,
+            blocked_segments,
+            blocked_points,
+            prior,
+            blocked_boxes,
         )
         if detoured.segments == route.segments:
             break

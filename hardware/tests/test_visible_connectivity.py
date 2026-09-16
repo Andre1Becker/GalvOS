@@ -115,6 +115,23 @@ class VisibleConnectivityTests(unittest.TestCase):
         )
         self.assertEqual(report.checked_signal_nets, 0)
 
+    def test_allows_visible_global_power_labels(self):
+        report = validate_connectivity(
+            {"+3V3": frozenset({("J1", "1"), ("U1", "1")})},
+            {
+                ("J1", "1"): point("10.16", "10.16"),
+                ("U1", "1"): point("20.32", "10.16"),
+            },
+            [],
+            set(),
+            [
+                Label("global_label", "+3V3", point("10.16", "10.16"), False),
+                Label("global_label", "+3V3", point("20.32", "10.16"), False),
+            ],
+            [],
+        )
+        self.assertEqual(report.checked_signal_nets, 0)
+
     def test_rejects_visible_and_nonlocal_signal_labels(self):
         cases = [
             Label("label", "SIG", point("15.24", "10.16"), False),
