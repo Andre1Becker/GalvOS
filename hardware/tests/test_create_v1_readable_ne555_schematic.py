@@ -3,13 +3,22 @@
 from __future__ import annotations
 
 from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 
 from hardware.tests.check_v1_ne555_delta import (
     EXPECTED_TIMER_REFS,
     load_sexpr_snapshot,
 )
-from hardware.tools.create_v1_readable_ne555_schematic import compose_source
+from hardware.tests.check_v1_ne555_delta import load_xml_snapshot
+from hardware.tools.create_v1_readable_ne555_schematic import (
+    assert_no_field_body_collisions,
+    assert_no_wire_body_collisions,
+    build_text,
+    compose_source,
+    merge_expected_nets,
+)
 from hardware.tools.kicad_schematic_geometry import (
     parse_document,
     parse_sexpr,
@@ -60,6 +69,29 @@ class V1ReadableNE555ComposerTests(unittest.TestCase):
         cls.v1_text = V1.read_text(encoding="utf-8")
         cls.donor_text = DONOR.read_text(encoding="utf-8")
         cls.timer_source = load_sexpr_snapshot(NETLIST)
+        cls.tempdir = tempfile.TemporaryDirectory()
+        baseline = Path(cls.tempdir.name) / "v1.xml"
+        subprocess.run(
+            [
+                "kicad-cli",
+                "sch",
+                "export",
+                "netlist",
+                "--format",
+                "kicadxml",
+                "-o",
+                str(baseline),
+                str(V1),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        cls.v1_snapshot = load_xml_snapshot(baseline)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tempdir.cleanup()
 
     def compose(self):
         return compose_source(self.v1_text, self.donor_text, self.timer_source)
@@ -106,6 +138,61 @@ class V1ReadableNE555ComposerTests(unittest.TestCase):
 
     def test_composition_is_byte_deterministic(self):
         self.assertEqual(self.compose(), self.compose())
+
+    def test_merged_nets_replace_only_three_unconnected_gpio_nets(self):
+        merged = merge_expected_nets(self.v1_snapshot, self.timer_source)
+        self.assertEqual(
+            merged["/GPIO14"],
+            frozenset({("U1", "J1_20"), ("C_TRIGC_WD1", "1")}),
+        )
+        self.assertEqual(
+            merged["Net-(R7-Pad2)"],
+            frozenset(
+                {("R7", "2"), ("X_Knoten1", "2"), ("C_SCANX1", "2")}
+            ),
+        )
+        self.assertNotIn("unconnected-(U1-GPIO14-PadJ1_20)", merged)
+
+    def test_build_routes_every_signal_without_symbol_body_crossings(self):
+        rendered, report = build_text(
+            self.v1_text,
+            self.donor_text,
+            self.v1_snapshot,
+            self.timer_source,
+        )
+        self.assertEqual(report.unrouted_signal_nets, frozenset())
+        assert_no_wire_body_collisions(rendered)
+        assert_no_field_body_collisions(rendered)
+
+        components = placed_components(rendered)
+        power_flags = [
+            obj
+            for obj in parse_document(rendered).objects
+            if obj.kind == "symbol"
+            and str(child(parse_sexpr(obj.source), "lib_id")[1]) == "power:PWR_FLAG"
+        ]
+        self.assertEqual(len(power_flags), 7)
+        positions = {
+            reference: tuple(child(node, "at")[1:3])
+            for reference, node in components.items()
+        }
+        self.assertLess(float(positions["U1"][0]), float(positions["U_WD1"][0]))
+        self.assertLess(float(positions["U_WD1"][0]), float(positions["J_SSR1"][0]))
+
+    def test_full_build_is_byte_deterministic(self):
+        first = build_text(
+            self.v1_text,
+            self.donor_text,
+            self.v1_snapshot,
+            self.timer_source,
+        )
+        second = build_text(
+            self.v1_text,
+            self.donor_text,
+            self.v1_snapshot,
+            self.timer_source,
+        )
+        self.assertEqual(first, second)
 
 
 if __name__ == "__main__":

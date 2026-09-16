@@ -4,6 +4,7 @@ from decimal import Decimal
 import unittest
 
 from hardware.tools.kicad_schematic_geometry import parse_document
+from hardware.tools.kicad_schematic_geometry import segment_intersects_box
 from hardware.tests.check_schematic_presentation import (
     check_field_wire_collisions,
     parse_root_objects,
@@ -28,6 +29,17 @@ D = Decimal
 
 
 class VisibleWireGeneratorTests(unittest.TestCase):
+    def test_route_tree_detours_around_symbol_body_box(self):
+        box = (D("13.97"), D("7.62"), D("26.67"), D("22.86"))
+        route = route_tree(
+            "/SIG",
+            [(D("10.16"), D("15.24")), (D("30.48"), D("15.24"))],
+            [],
+            blocked_boxes=[box],
+        )
+        self.assertEqual(route.conflicts, 0)
+        self.assertFalse(any(segment_intersects_box(segment, box) for segment in route.segments))
+
     def test_prune_keeps_trunk_joining_branch_interiors(self):
         left_top = (D("10.16"), D("10.16"))
         left_bottom = (D("10.16"), D("20.32"))

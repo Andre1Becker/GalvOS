@@ -23,6 +23,11 @@ class SchematicPresentationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "A1 landscape"):
             check_document(objects, profile="visible-copy")
 
+    def test_v1_readable_ne555_profile_requires_a1(self):
+        objects = parse_root_objects('(kicad_sch (paper "User" 620 440))')
+        with self.assertRaisesRegex(ValueError, "A1 landscape"):
+            check_document(objects, profile="v1-readable-ne555")
+
     def test_root_parser_ignores_parentheses_inside_strings(self):
         objects = parse_root_objects(
             '(kicad_sch (text "A (B)") (wire (pts (xy 1.27 2.54))))'

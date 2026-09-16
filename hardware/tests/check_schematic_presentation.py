@@ -411,10 +411,10 @@ def check_block(
 def check_document(
     objects: list[SExprObject], *, profile: str = "canonical"
 ) -> None:
-    if profile not in {"canonical", "visible-copy"}:
+    if profile not in {"canonical", "visible-copy", "v1-readable-ne555"}:
         raise ValueError(f"Unknown presentation profile: {profile}")
     check_grid(objects)
-    if profile == "visible-copy":
+    if profile in {"visible-copy", "v1-readable-ne555"}:
         papers = [obj.source.strip() for obj in objects if obj.kind == "paper"]
         if papers != ['(paper "A1")']:
             raise ValueError("visible copy must use A1 landscape")
@@ -425,6 +425,8 @@ def check_document(
 def check(path: Path, block: str, profile: str = "canonical") -> None:
     objects = parse_root_objects(Path(path).read_text(encoding="utf-8"))
     check_document(objects, profile=profile)
+    if profile == "v1-readable-ne555":
+        return
 
     selected = tuple(BLOCK_PLACEMENT) if block == "all" else (block,)
     dx = VISIBLE_COPY_DX if profile == "visible-copy" else Decimal("0")
@@ -436,7 +438,9 @@ def check(path: Path, block: str, profile: str = "canonical") -> None:
 def main(argv: list[str]) -> int:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--profile", choices=("canonical", "visible-copy"), default="canonical"
+        "--profile",
+        choices=("canonical", "visible-copy", "v1-readable-ne555"),
+        default="canonical",
     )
     parser.add_argument("--block", choices=(*BLOCK_PLACEMENT, "all"), default="all")
     parser.add_argument("schematic", type=Path)

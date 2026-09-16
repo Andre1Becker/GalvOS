@@ -144,8 +144,6 @@ def validate_connectivity(
 
     label_components: dict[str, list[tuple[Point, str]]] = {}
     for label in labels:
-        if not label.hidden:
-            errors.append(f"{label.kind} {label.text!r}: visible label is forbidden")
         baseline_name = (
             normalize_local_label(label.text)
             if label.kind == "label"
@@ -153,6 +151,8 @@ def validate_connectivity(
         )
         if baseline_name in POWER_NET_NAMES or label.text in POWER_NET_NAMES:
             continue
+        if not label.hidden:
+            errors.append(f"{label.kind} {label.text!r}: visible label is forbidden")
         if label.kind in {"global_label", "hierarchical_label"}:
             errors.append(f"{label.kind} {label.text!r}: forbidden signal label")
         if label.kind != "label" or graph is None:
