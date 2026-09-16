@@ -85,6 +85,18 @@ class V1NE555DeltaTests(unittest.TestCase):
                 self.TIMER_REFS,
             )
 
+    def test_rejects_changed_timer_library_identity(self):
+        candidate = snapshot()
+        candidate.components["U_TIMER"] = Component(
+            "NE555D", "Package:SOIC-8", "Timer:TLC555"
+        )
+        timer_source = self.timer_source()
+        timer_source.components["U_TIMER"] = Component(
+            "NE555D", "Package:SOIC-8", "Timer:NE555D"
+        )
+        with self.assertRaisesRegex(ValueError, "timer component identity"):
+            check_delta(self.v1(), candidate, timer_source, self.TIMER_REFS)
+
     def test_rejects_changed_timer_pin_membership(self):
         candidate = snapshot()
         candidate.nets["/TIMER"] = frozenset(

@@ -48,6 +48,7 @@ ALLOWED_V1_PIN_ADDITIONS = frozenset(
 class Component:
     value: str
     footprint: str
+    lib_id: str = ""
 
 
 @dataclass
@@ -99,6 +100,12 @@ def load_xml_snapshot(path: Path) -> CircuitSnapshot:
         components[reference] = Component(
             node.findtext("value", default=""),
             node.findtext("footprint", default=""),
+            (
+                f"{node.find('libsource').attrib.get('lib', '')}:"
+                f"{node.find('libsource').attrib.get('part', '')}"
+                if node.find("libsource") is not None
+                else ""
+            ),
         )
     nets = {
         net.attrib["name"]: frozenset(
@@ -115,10 +122,17 @@ def load_sexpr_snapshot(path: Path) -> CircuitSnapshot:
     nets_node = _child(root, "nets")
     if components_node is None or nets_node is None:
         raise ValueError("legacy netlist is missing components or nets")
-    components = {
-        _atom(node, "ref"): Component(_atom(node, "value"), _atom(node, "footprint"))
-        for node in _children(components_node, "comp")
-    }
+    components = {}
+    for node in _children(components_node, "comp"):
+        libsource = _child(node, "libsource")
+        lib_id = (
+            f"{_atom(libsource, 'lib')}:{_atom(libsource, 'part')}"
+            if libsource is not None
+            else ""
+        )
+        components[_atom(node, "ref")] = Component(
+            _atom(node, "value"), _atom(node, "footprint"), lib_id
+        )
     nets = {
         _atom(net, "name"): frozenset(
             (_atom(node, "ref"), _atom(node, "pin"))
