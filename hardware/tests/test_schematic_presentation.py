@@ -1,6 +1,8 @@
 """Unit tests for the V2 schematic presentation contract."""
 
 from decimal import Decimal
+from pathlib import Path
+import re
 import unittest
 
 from hardware.tests.check_schematic_presentation import (
@@ -9,6 +11,7 @@ from hardware.tests.check_schematic_presentation import (
     check_document,
     check_fields,
     check_grid,
+    check_v1_regions,
     parse_root_objects,
 )
 
@@ -112,6 +115,44 @@ class SchematicPresentationTests(unittest.TestCase):
         )
 
         check_fields(objects)
+
+    def test_v1_profile_rejects_hidden_required_field(self):
+        source = self.symbol(
+            reference="U1",
+            symbol_at=(Decimal("10.16"), Decimal("10.16"), 0),
+            reference_at=(Decimal("10.16"), Decimal("7.62"), 0),
+            value_at=(Decimal("10.16"), Decimal("12.70"), 0),
+        ).replace(
+            "(effects (font (size 1.27 1.27)))",
+            "(effects (font (size 1.27 1.27)) (hide yes))",
+            1,
+        )
+        objects = parse_root_objects(source)
+        with self.assertRaisesRegex(ValueError, "hidden Reference"):
+            check_fields(objects, refs={"U1"}, require_visible=True)
+
+    def test_v1_regions_reject_timer_chain_moved_left(self):
+        path = Path(
+            "hardware/snapshots/2026-09-16-v1-readable-ne555/"
+            "Laser Controller_v1_readable_ne555.kicad_sch"
+        )
+        objects = parse_root_objects(path.read_text(encoding="utf-8"))
+        for index, obj in enumerate(objects):
+            if obj.kind == "symbol" and '(property "Reference" "U_WD1"' in obj.source:
+                objects[index] = SExprObject(
+                    "symbol",
+                    re.sub(
+                        r'\(at [-+\d.]+ [-+\d.]+(?: [-+\d.]+)?\)',
+                        '(at 50.80 535.94 0)',
+                        obj.source,
+                        count=1,
+                    ),
+                )
+                break
+        else:
+            self.fail("U_WD1 fixture symbol missing")
+        with self.assertRaisesRegex(ValueError, "WATCHDOG"):
+            check_v1_regions(objects)
 
     def test_visible_copy_rejects_wire_through_reference_field(self):
         objects = parse_root_objects(

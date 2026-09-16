@@ -80,6 +80,60 @@ BLOCK_CHAINS = {
     "laser": ("LASER_RED", "LASER_GREEN", "LASER_BLUE"),
     "safety": (),
 }
+
+V1_REGION_MEMBERS = {
+    "POWER": frozenset({"J2", "D1", "C1", "R3", "J3", "C8", "R26"}),
+    "CONTROL": frozenset(
+        {
+            "J1", "U1", "J5", "J7", "R5", "U6", "U7", "U8", "U9",
+            "U10", "R27", "R28", "R29",
+        }
+    ),
+    "ANALOG": frozenset(
+        {
+            "U2", "R11", "R13", "X_Knoten1", "Y_Knoten1", "C3", "C4",
+            "R7", "R9", "R10", "R12", "R14", "R15", "R17", "R25",
+            "C2", "U12", "R6", "R16", "U13",
+        }
+    ),
+    "RGB": frozenset(
+        {
+            "R1", "R2", "R4", "U15", "U16", "U17", "C5", "C6", "C7",
+            "R18", "R19", "R20", "R21", "R22", "R23", "U4", "U5", "U3",
+        }
+    ),
+    "TIMERS": frozenset(
+        {
+            "C_SCANX1", "C_SCANY1", "R_TRIGPU_SCAN1", "D_TRIGCL_SCAN1",
+            "U_SCAN1", "C_SCANCONT1", "R_SCANT1", "C_SCANT1",
+            "C_TRIGC_WD1", "R_TRIGPU_WD1", "D_TRIGCL_WD1", "U_WD1",
+            "C_WDCONT1", "R_WD1", "C_WD1", "R_SSRCTRL1", "J_SSR1",
+        }
+    ),
+}
+V1_REGION_Y_BANDS = {
+    "POWER": (Decimal("0"), Decimal("110")),
+    "CONTROL": (Decimal("110"), Decimal("310")),
+    "ANALOG": (Decimal("310"), Decimal("410")),
+    "RGB": (Decimal("410"), Decimal("520")),
+    "TIMERS": (Decimal("520"), Decimal("600")),
+}
+V1_CHAINS = {
+    "POWER_5V": ("J2", "D1", "C1", "R3"),
+    "CONTROL_FAN1": ("J1", "U1", "J5"),
+    "CONTROL_FAN2": ("J1", "U1", "J7"),
+    "ANALOG": ("U2", "X_Knoten1", "R7", "U12", "R6", "U13"),
+    "RGB_RED": ("R1", "U15", "R18", "U4"),
+    "RGB_GREEN": ("R2", "U16", "R20", "U5"),
+    "RGB_BLUE": ("R4", "U17", "R22", "U3"),
+    "SCAN_FAIL": (
+        "C_SCANX1", "R_TRIGPU_SCAN1", "U_SCAN1", "R_SCANT1", "C_SCANT1",
+    ),
+    "WATCHDOG": (
+        "C_TRIGC_WD1", "R_TRIGPU_WD1", "U_WD1", "R_WD1",
+        "R_SSRCTRL1", "J_SSR1",
+    ),
+}
 ELECTRICAL_ANCHORS = {
     "symbol",
     "label",
@@ -274,7 +328,12 @@ def _field_is_rendered_horizontal(
     return _horizontal(symbol_angle + field_angle)
 
 
-def check_fields(objects: list[SExprObject], refs: set[str] | None = None) -> None:
+def check_fields(
+    objects: list[SExprObject],
+    refs: set[str] | None = None,
+    *,
+    require_visible: bool = False,
+) -> None:
     violations = []
     for reference, obj in _placed_symbols(objects).items():
         if refs is not None and reference not in refs:
@@ -296,6 +355,8 @@ def check_fields(objects: list[SExprObject], refs: set[str] | None = None) -> No
             ("Reference", reference_angle, reference_hidden),
             ("Value", value_angle, value_hidden),
         ):
+            if hidden and require_visible:
+                violations.append(f"{reference}: hidden {field_name} field")
             if not hidden and not _field_is_rendered_horizontal(symbol_angle, angle):
                 violations.append(f"{reference} {field_name} must be horizontal")
 
@@ -408,6 +469,29 @@ def check_block(
         raise ValueError("; ".join(violations))
 
 
+def check_v1_regions(objects: list[SExprObject]) -> None:
+    symbol_positions = placements(objects)
+    violations = []
+    for region, references in V1_REGION_MEMBERS.items():
+        top, bottom = V1_REGION_Y_BANDS[region]
+        for reference in sorted(references):
+            if reference not in symbol_positions:
+                violations.append(f"{region}: missing {reference}")
+                continue
+            _, y = symbol_positions[reference]
+            if not (top <= y < bottom):
+                violations.append(
+                    f"{region}: {reference} y={y} outside [{top}, {bottom})"
+                )
+    for name, chain in V1_CHAINS.items():
+        try:
+            check_chain(name, chain, symbol_positions)
+        except ValueError as error:
+            violations.append(str(error))
+    if violations:
+        raise ValueError("; ".join(violations))
+
+
 def check_document(
     objects: list[SExprObject], *, profile: str = "canonical"
 ) -> None:
@@ -419,13 +503,14 @@ def check_document(
         if papers != ['(paper "A1")']:
             raise ValueError("visible copy must use A1 landscape")
         check_field_wire_collisions(objects)
-    check_fields(objects)
+    check_fields(objects, require_visible=profile == "v1-readable-ne555")
 
 
 def check(path: Path, block: str, profile: str = "canonical") -> None:
     objects = parse_root_objects(Path(path).read_text(encoding="utf-8"))
     check_document(objects, profile=profile)
     if profile == "v1-readable-ne555":
+        check_v1_regions(objects)
         return
 
     selected = tuple(BLOCK_PLACEMENT) if block == "all" else (block,)

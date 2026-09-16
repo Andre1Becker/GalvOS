@@ -42,6 +42,13 @@ EXPECTED_TIMER_REFS = frozenset(
 ALLOWED_V1_PIN_ADDITIONS = frozenset(
     {("U1", "J1_20"), ("U1", "J2_10"), ("U1", "J2_9")}
 )
+ANALOG_NET_MAP = {
+    "Net-(C_SCANX1-Pad2)": "Net-(R7-Pad2)",
+    "Net-(C_SCANY1-Pad2)": "Net-(R14-Pad2)",
+}
+TIMER_ANCHOR_PINS = ALLOWED_V1_PIN_ADDITIONS | frozenset(
+    {("R7", "2"), ("R14", "2")}
+)
 
 
 @dataclass(frozen=True)
@@ -152,6 +159,39 @@ def _original_groups(snapshot: CircuitSnapshot, original_refs: frozenset[str]):
     }
 
 
+def _expected_net_memberships(
+    v1: CircuitSnapshot,
+    timer_source: CircuitSnapshot,
+    expected_timer_refs: frozenset[str],
+) -> frozenset[frozenset[PinRef]]:
+    gpio_unconnected = {
+        name
+        for name, pins in v1.nets.items()
+        if pins & ALLOWED_V1_PIN_ADDITIONS
+    }
+    merged = {
+        name: set(pins)
+        for name, pins in v1.nets.items()
+        if name not in gpio_unconnected
+    }
+    original_pins = {pin for pins in v1.nets.values() for pin in pins}
+    for source_name, source_pins in timer_source.nets.items():
+        timer_pins = {
+            pin for pin in source_pins if pin[0] in expected_timer_refs
+        }
+        if not timer_pins:
+            continue
+        target_name = ANALOG_NET_MAP.get(source_name, source_name)
+        target = merged.setdefault(target_name, set())
+        target.update(timer_pins)
+        target.update(
+            pin
+            for pin in source_pins
+            if pin in original_pins and pin in TIMER_ANCHOR_PINS
+        )
+    return frozenset(frozenset(pins) for pins in merged.values())
+
+
 def check_delta(
     v1: CircuitSnapshot,
     candidate: CircuitSnapshot,
@@ -190,16 +230,17 @@ def check_delta(
         if after_groups.get(pin) != before:
             raise ValueError(f"original V1 pin membership changed at {pin}")
 
-    candidate_pin_nets = candidate.pin_nets()
-    source_pin_nets = timer_source.pin_nets()
-    for pin, source_net in source_pin_nets.items():
-        if pin[0] not in expected_timer_refs:
-            continue
-        if candidate_pin_nets.get(pin) != source_net:
-            raise ValueError(
-                f"timer pin membership changed at {pin}: "
-                f"expected {source_net!r}, got {candidate_pin_nets.get(pin)!r}"
-            )
+    expected_memberships = _expected_net_memberships(
+        v1, timer_source, expected_timer_refs
+    )
+    candidate_memberships = frozenset(candidate.nets.values())
+    if candidate_memberships != expected_memberships:
+        missing = sorted(expected_memberships - candidate_memberships)
+        extra = sorted(candidate_memberships - expected_memberships)
+        raise ValueError(
+            "candidate exact net memberships differ: "
+            f"missing {missing}, extra {extra}"
+        )
 
     return DeltaReport(
         len(original_refs),

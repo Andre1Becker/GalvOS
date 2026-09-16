@@ -435,6 +435,38 @@ def _body_boxes(document: Document):
     return boxes
 
 
+def _unhide_property(source: str, name: str) -> str:
+    match = re.search(rf'\(property\s+"{re.escape(name)}"\s+', source)
+    if match is None:
+        raise ValueError(f"missing {name} property")
+    depth = 0
+    in_string = False
+    escaped = False
+    for index in range(match.start(), len(source)):
+        char = source[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                end = index + 1
+                prop = re.sub(
+                    r"\s*\(hide\s+yes\)", "", source[match.start() : end]
+                )
+                return source[: match.start()] + prop + source[end:]
+    raise ValueError(f"unbalanced {name} property")
+
+
 def _normalize_component_fields(document: Document) -> Document:
     boxes = _body_boxes(document)
     for reference, obj in _placed_symbols(document).items():
@@ -460,6 +492,7 @@ def _normalize_component_fields(document: Document) -> Document:
             source, count = pattern.subn(replacement, source, count=1)
             if count != 1:
                 raise ValueError(f"{reference}: missing visible {name} field")
+            source = _unhide_property(source, name)
         document.replace(obj, source)
     return parse_document(document.render())
 
@@ -518,6 +551,137 @@ def _boxes_overlap(left, right) -> bool:
         and left[1] <= right[3]
         and left[3] >= right[1]
     )
+
+
+def _power_label_box(name: str, point):
+    half_width = GRID * Decimal(max(3, (len(name) + 2) // 2))
+    half_height = GRID
+    return (
+        point[0] - half_width,
+        point[1] - half_height,
+        point[0] + half_width,
+        point[1] + half_height,
+    )
+
+
+def _power_label_routes(
+    expected_nets,
+    endpoints,
+    centers,
+    fixed_boxes,
+    blocked_wires=(),
+):
+    objects = []
+    segments = []
+    label_boxes = []
+    label_index = 0
+    for name, pins in sorted(expected_nets.items()):
+        if name not in POWER_NET_NAMES:
+            continue
+        for pin in sorted(pins):
+            point = endpoints[pin]
+            center = centers[pin[0]]
+            dx, dy = point[0] - center[0], point[1] - center[1]
+            if abs(dx) >= abs(dy):
+                outward = (Decimal("1") if dx >= 0 else Decimal("-1"), Decimal("0"))
+                horizontal_sides = (outward[0], -outward[0])
+            else:
+                outward = (Decimal("0"), Decimal("1") if dy >= 0 else Decimal("-1"))
+                preferred = Decimal("-1") if point[0] < Decimal("420") else Decimal("1")
+                horizontal_sides = (preferred, -preferred)
+
+            chosen = None
+            half_width = _power_label_box(name, (Decimal("0"), Decimal("0")))[2]
+            for side in horizontal_sides:
+                for distance in (4, 8, 12, 16, 24):
+                    for lane in (0, 2, -2, 4, -4, 6, -6, 8, -8, 12, -12):
+                        escape = (
+                            point[0] + outward[0] * GRID * 3,
+                            point[1] + outward[1] * GRID * 3,
+                        )
+                        anchor = (
+                            point[0] + side * (half_width + GRID * distance),
+                            escape[1] + GRID * lane,
+                        )
+                        candidate_segments = ()
+                        label_box = _power_label_box(name, anchor)
+                        if any(
+                            _boxes_overlap(label_box, box)
+                            for box in [*fixed_boxes, *label_boxes]
+                        ):
+                            continue
+                        if any(
+                            label_box[0] <= other[0] <= label_box[2]
+                            and label_box[1] <= other[1] <= label_box[3]
+                            for other_pin, other in endpoints.items()
+                            if other_pin != pin
+                        ):
+                            continue
+                        if any(
+                            segment_intersects_box(segment, label_box)
+                            for segment in blocked_wires
+                        ):
+                            continue
+                        chosen = (anchor, candidate_segments, label_box)
+                        break
+                    if chosen is not None:
+                        break
+                if chosen is not None:
+                    break
+            if chosen is None:
+                raise ValueError(f"{name} {pin}: no collision-free power-label position")
+            anchor, candidate_segments, label_box = chosen
+            objects.append(
+                _label_source(
+                    name,
+                    label_index,
+                    point,
+                    hidden=True,
+                    global_scope=True,
+                    angle=0,
+                )
+            )
+            objects.append(_text_source(name, label_index, anchor))
+            segments.extend(candidate_segments)
+            label_boxes.append(label_box)
+            label_index += 1
+    return objects, segments, label_boxes, label_index
+
+
+def assert_no_power_label_collisions(text: str) -> None:
+    document = parse_document(text)
+    fixed = list(_body_boxes(document).values()) + _field_boxes(document)
+    labels = []
+    for obj in document.objects:
+        if obj.kind not in {"global_label", "text"}:
+            continue
+        if obj.kind == "global_label" and "(hide yes)" in obj.source:
+            continue
+        node = parse_sexpr(obj.source)
+        name = str(node[1])
+        if name not in POWER_NET_NAMES:
+            continue
+        point = _point(node)
+        labels.append((name, point, _power_label_box(name, point)))
+    violations = []
+    for index, (name, point, box) in enumerate(labels):
+        if any(_boxes_overlap(box, fixed_box) for fixed_box in fixed):
+            violations.append(f"power label {name!r} overlaps symbol or field")
+        for other_name, _, other_box in labels[index + 1 :]:
+            if _boxes_overlap(box, other_box):
+                violations.append(
+                    f"power labels {name!r} and {other_name!r} overlap"
+                )
+        for obj in document.objects:
+            if obj.kind != "wire":
+                continue
+            for segment in _wire_segments(obj.source):
+                if point in segment:
+                    continue
+                if segment_intersects_box(segment, box):
+                    violations.append(f"wire crosses power label {name!r}")
+    if violations:
+        raise ValueError("; ".join(sorted(set(violations))))
 
 
 def assert_no_field_body_collisions(text: str) -> None:
@@ -593,10 +757,35 @@ def _label_source(
     )
 
 
+def _text_source(name: str, index: int, point) -> str:
+    return (
+        f'(text "{name}"\n'
+        "\t\t(exclude_from_sim no)\n"
+        f"\t\t(at {point[0]} {point[1]} 0)\n"
+        "\t\t(effects\n"
+        "\t\t\t(font\n"
+        "\t\t\t\t(size 1 1)\n"
+        "\t\t\t)\n"
+        "\t\t)\n"
+        f'\t\t(uuid "{_uuid("power-text", f"{name}:{index}:{point}")}")\n'
+        "\t)"
+    )
+
+
 def _no_connect_source(pin: tuple[str, str], point) -> str:
     return (
         f"(no_connect (at {point[0]} {point[1]})"
         f' (uuid "{_uuid("no-connect", f"{pin[0]}:{pin[1]}")}"))'
+    )
+
+
+def _explicit_no_connect_pins(document: Document) -> frozenset[tuple[str, str]]:
+    pins_by_point = {point: pin for pin, point in pin_endpoints(document).items()}
+    return frozenset(
+        pins_by_point[point]
+        for obj in document.objects
+        if obj.kind == "no_connect"
+        and (point := _point(parse_sexpr(obj.source))) in pins_by_point
     )
 
 
@@ -677,6 +866,7 @@ def build_text(
     """Compose, place, and visibly route the approved V1 plus timer circuit."""
     composed = compose_source(v1_text, donor_text, timer_source)
     document = parse_document(composed)
+    explicit_no_connect_pins = _explicit_no_connect_pins(document)
     power_flag_template = next(
         obj.source
         for obj in document.objects
@@ -723,6 +913,7 @@ def build_text(
     blocked_segments: list[tuple[tuple[Decimal, Decimal], tuple[Decimal, Decimal]]] = []
     blocked_points = set(endpoints.values())
     routes: list[RouteResult] = []
+    power_labels = 0
     unrouted: set[str] = set()
     signal_nets = {
         name: pins
@@ -788,30 +979,15 @@ def build_text(
         if name.startswith("/"):
             staged.append(_hidden_label_source(name, ports[0]))
 
-    power_labels = 0
-    centers = _symbol_centers(staged)
-    for name, pins in sorted(expected_nets.items()):
-        if name not in POWER_NET_NAMES:
-            continue
-        for index, pin in enumerate(sorted(pins)):
-            point = endpoints[pin]
-            center = centers[pin[0]]
-            dx, dy = point[0] - center[0], point[1] - center[1]
-            if abs(dx) >= abs(dy):
-                angle = 0 if dx >= 0 else 180
-            else:
-                angle = 90 if dy >= 0 else 270
-            staged.append(
-                _label_source(
-                    name,
-                    index,
-                    point,
-                    hidden=False,
-                    global_scope=True,
-                    angle=angle,
-                )
-            )
-            power_labels += 1
+    power_objects, _, _, power_labels = _power_label_routes(
+        expected_nets,
+        endpoints,
+        _symbol_centers(staged),
+        list(boxes.values()) + _field_boxes(staged),
+        [segment for route in routes for segment in route.segments],
+    )
+    for source in power_objects:
+        staged.append(source)
 
     present_power_nets = sorted(set(expected_nets) & POWER_FLAG_POSITIONS.keys())
     for index, name in enumerate(present_power_nets, start=1):
@@ -822,16 +998,14 @@ def build_text(
                 name,
                 10_000 + index,
                 point,
-                hidden=False,
+                hidden=True,
                 global_scope=True,
                 angle=90,
             )
         )
 
-    for name, pins in expected_nets.items():
-        if name.startswith("unconnected-("):
-            for pin in pins:
-                staged.append(_no_connect_source(pin, endpoints[pin]))
+    for pin in sorted(explicit_no_connect_pins):
+        staged.append(_no_connect_source(pin, endpoints[pin]))
 
     staged = _split_wires_at_pins(
         parse_document(staged.render()), set(endpoints.values())
@@ -839,6 +1013,7 @@ def build_text(
     rendered = "\n".join(line.rstrip() for line in staged.render().splitlines()) + "\n"
     if not unrouted:
         assert_no_wire_body_collisions(rendered)
+        assert_no_power_label_collisions(rendered)
     return rendered, BuildReport(
         len(routes), frozenset(unrouted), sum(len(route.junctions) for route in routes), power_labels
     )

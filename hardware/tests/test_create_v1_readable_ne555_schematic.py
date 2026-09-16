@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
 from pathlib import Path
 import subprocess
 import tempfile
@@ -14,6 +15,7 @@ from hardware.tests.check_v1_ne555_delta import (
 from hardware.tests.check_v1_ne555_delta import load_xml_snapshot
 from hardware.tools.create_v1_readable_ne555_schematic import (
     assert_no_field_body_collisions,
+    assert_no_power_label_collisions,
     assert_no_wire_body_collisions,
     build_text,
     compose_source,
@@ -63,6 +65,20 @@ def placed_components(text: str):
     return result
 
 
+def explicit_no_connect_pins(text: str):
+    document = parse_document(text)
+    by_point = {point: pin for pin, point in pin_endpoints(document).items()}
+    pins = set()
+    for obj in document.objects:
+        if obj.kind != "no_connect":
+            continue
+        at = child(parse_sexpr(obj.source), "at")
+        point = (Decimal(str(at[1])), Decimal(str(at[2])))
+        if point in by_point:
+            pins.add(by_point[point])
+    return frozenset(pins)
+
+
 class V1ReadableNE555ComposerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -95,6 +111,16 @@ class V1ReadableNE555ComposerTests(unittest.TestCase):
 
     def compose(self):
         return compose_source(self.v1_text, self.donor_text, self.timer_source)
+
+    def build(self):
+        if not hasattr(type(self), "_cached_build"):
+            type(self)._cached_build = build_text(
+                self.v1_text,
+                self.donor_text,
+                self.v1_snapshot,
+                self.timer_source,
+            )
+        return type(self)._cached_build
 
     def test_imports_only_approved_timer_symbols(self):
         original = set(placed_components(self.v1_text))
@@ -154,15 +180,11 @@ class V1ReadableNE555ComposerTests(unittest.TestCase):
         self.assertNotIn("unconnected-(U1-GPIO14-PadJ1_20)", merged)
 
     def test_build_routes_every_signal_without_symbol_body_crossings(self):
-        rendered, report = build_text(
-            self.v1_text,
-            self.donor_text,
-            self.v1_snapshot,
-            self.timer_source,
-        )
+        rendered, report = self.build()
         self.assertEqual(report.unrouted_signal_nets, frozenset())
         assert_no_wire_body_collisions(rendered)
         assert_no_field_body_collisions(rendered)
+        assert_no_power_label_collisions(rendered)
 
         components = placed_components(rendered)
         power_flags = [
@@ -178,6 +200,36 @@ class V1ReadableNE555ComposerTests(unittest.TestCase):
         }
         self.assertLess(float(positions["U1"][0]), float(positions["U_WD1"][0]))
         self.assertLess(float(positions["U_WD1"][0]), float(positions["J_SSR1"][0]))
+
+    def test_build_unhides_every_required_reference_and_value(self):
+        rendered, _ = self.build()
+        for reference, node in placed_components(rendered).items():
+            with self.subTest(reference=reference):
+                for name in ("Reference", "Value"):
+                    prop = next(
+                        item
+                        for item in node[1:]
+                        if isinstance(item, list)
+                        and item[:2] == ["property", name]
+                    )
+                    self.assertFalse(
+                        any(
+                            isinstance(item, list)
+                            and item
+                            and item[0] == "hide"
+                            for item in prop
+                        ),
+                        f"{reference} {name} remains hidden",
+                    )
+
+    def test_build_preserves_only_source_explicit_no_connect_intent(self):
+        rendered, _ = self.build()
+        expected = explicit_no_connect_pins(self.v1_text) - {
+            ("U1", "J1_20"),
+            ("U1", "J2_10"),
+            ("U1", "J2_9"),
+        }
+        self.assertEqual(explicit_no_connect_pins(rendered), expected)
 
     def test_full_build_is_byte_deterministic(self):
         first = build_text(
