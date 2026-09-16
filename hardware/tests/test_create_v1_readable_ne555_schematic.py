@@ -13,6 +13,7 @@ from hardware.tests.check_v1_ne555_delta import (
     load_sexpr_snapshot,
 )
 from hardware.tests.check_v1_ne555_delta import load_xml_snapshot
+from hardware.tools.create_visible_wire_schematic import POWER_NET_NAMES
 from hardware.tools.create_v1_readable_ne555_schematic import (
     assert_no_field_body_collisions,
     assert_no_power_label_collisions,
@@ -230,6 +231,27 @@ class V1ReadableNE555ComposerTests(unittest.TestCase):
             ("U1", "J2_9"),
         }
         self.assertEqual(explicit_no_connect_pins(rendered), expected)
+
+    def test_power_annotations_render_once_as_visible_global_labels(self):
+        rendered, report = self.build()
+        document = parse_document(rendered)
+        global_power_labels = []
+        detached_power_text = []
+        for obj in document.objects:
+            if obj.kind not in {"global_label", "text"}:
+                continue
+            node = parse_sexpr(obj.source)
+            if str(node[1]) not in POWER_NET_NAMES:
+                continue
+            if obj.kind == "text":
+                detached_power_text.append(str(node[1]))
+            else:
+                global_power_labels.append(obj)
+        self.assertEqual(detached_power_text, [])
+        self.assertEqual(len(global_power_labels), report.power_labels)
+        self.assertTrue(
+            all("(hide yes)" not in obj.source for obj in global_power_labels)
+        )
 
     def test_full_build_is_byte_deterministic(self):
         first = build_text(

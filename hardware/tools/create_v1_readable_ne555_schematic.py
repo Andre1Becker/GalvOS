@@ -637,11 +637,20 @@ def _power_label_routes(
                     label_index,
                     point,
                     hidden=True,
+                    global_scope=False,
+                    angle=0,
+                )
+            )
+            objects.append(
+                _label_source(
+                    name,
+                    label_index + 100_000,
+                    anchor,
+                    hidden=False,
                     global_scope=True,
                     angle=0,
                 )
             )
-            objects.append(_text_source(name, label_index, anchor))
             segments.extend(candidate_segments)
             label_boxes.append(label_box)
             label_index += 1
@@ -754,21 +763,6 @@ def _label_source(
         "\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 1 1)\n\t\t\t)"
         f"{hide}\n\t\t)\n"
         f'\t\t(uuid "{_uuid("label", f"{name}:{index}:{point}")}")\n\t)'
-    )
-
-
-def _text_source(name: str, index: int, point) -> str:
-    return (
-        f'(text "{name}"\n'
-        "\t\t(exclude_from_sim no)\n"
-        f"\t\t(at {point[0]} {point[1]} 0)\n"
-        "\t\t(effects\n"
-        "\t\t\t(font\n"
-        "\t\t\t\t(size 1 1)\n"
-        "\t\t\t)\n"
-        "\t\t)\n"
-        f'\t\t(uuid "{_uuid("power-text", f"{name}:{index}:{point}")}")\n'
-        "\t)"
     )
 
 
@@ -999,7 +993,7 @@ def build_text(
                 10_000 + index,
                 point,
                 hidden=True,
-                global_scope=True,
+                global_scope=False,
                 angle=90,
             )
         )
