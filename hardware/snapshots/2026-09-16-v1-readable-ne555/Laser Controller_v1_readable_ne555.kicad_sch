@@ -8093,7 +8093,6 @@
 		(uuid "495bdd9e-e839-4bf2-93ab-a1079db4f01e")
 		(property "Reference" "J2"
 			(at 50.8 46.99 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9387,7 +9386,6 @@
 		(uuid "919fc297-7dd8-48d1-a118-0d288708bc3a")
 		(property "Reference" "U5"
 			(at 698.5 466.09 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9398,7 +9396,6 @@
 		)
 		(property "Value" "TTL_RGB Green"
 			(at 698.5 471.31 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10063,7 +10060,6 @@
 		(uuid "aabd661c-d96e-4b38-9547-889674cc04b6")
 		(property "Reference" "U1"
 			(at 304.8 178.93 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10075,7 +10071,6 @@
 		)
 		(property "Value" "ESP32-S3-N16R8-DevKit"
 			(at 304.8 230.01 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10713,7 +10708,6 @@
 		(uuid "d0b90e42-d735-4026-8f8b-f9a5839c3563")
 		(property "Reference" "U3"
 			(at 698.5 504.19 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10724,7 +10718,6 @@
 		)
 		(property "Value" "TTL_RGB Blue"
 			(at 698.5 509.41 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11325,7 +11318,6 @@
 		(uuid "eac7dc82-ac13-43bb-a789-0d7d63c7a9b5")
 		(property "Reference" "U4"
 			(at 698.5 427.99 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11336,7 +11328,6 @@
 		)
 		(property "Value" "TTL_RGB Red"
 			(at 698.5 433.21 0)
-			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13560,23 +13551,45 @@
   (junction (at 457.2 504.19) (diameter 0) (color 0 0 0 0) (uuid "bd9ff846-4142-5b8c-8668-c9599ab565bd"))
   (global_label "+15V"
 		(shape passive)
-		(at 45.72 88.90 180)
+		(at 45.72 88.90 0)
 		(effects
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
 		(uuid "7949c4ac-54ec-54e3-bc1f-4e0394a373e7")
 	)
-  (global_label "+15V"
-		(shape passive)
-		(at 515.62 355.6 180)
+  (text "+15V"
+		(exclude_from_sim no)
+		(at 36.83 88.90 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
+		(uuid "6ed88092-9ddc-5b21-9479-485974caf49b")
+	)
+  (global_label "+15V"
+		(shape passive)
+		(at 515.62 355.6 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
 		(uuid "42b6488c-710e-5678-9ea4-9c5a6d207192")
+	)
+  (text "+15V"
+		(exclude_from_sim no)
+		(at 506.73 355.60 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "08de84aa-3b9f-5bf2-a593-43fad49927fa")
 	)
   (global_label "+3V3"
 		(shape passive)
@@ -13585,8 +13598,19 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "a74b191f-7afa-528a-9c8d-d57dadbcac81")
+		(uuid "6f8c3e2b-f6ca-5115-8222-4d84b61ff79d")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 124.46 50.80 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "7b519ce5-de86-5420-8812-67a05b94d0f8")
 	)
   (global_label "+3V3"
 		(shape passive)
@@ -13595,118 +13619,250 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "0fccdbec-f286-5cd2-9404-b449c7e2766e")
+		(uuid "14642837-bf94-53aa-b872-ce9bda7a9ec9")
 	)
-  (global_label "+3V3"
-		(shape passive)
-		(at 543.56 420.37 270)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 222.25 182.88 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "de294fd0-dec0-5d8c-8638-3a353617ce09")
+		(uuid "2ba61d76-9bb6-51b4-8c45-073752957d5e")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 543.56 458.47 270)
+		(at 543.56 420.37 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "0c173956-ce8a-5bbc-a42a-90a4a064d817")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 552.45 416.56 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "4756b3e9-5181-5b60-8997-59854a092662")
+		(uuid "4d7fcb6c-4e14-51f7-aed6-cb7b59adcef6")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 543.56 496.57 270)
+		(at 543.56 458.47 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "39a40dd7-ba22-59e0-a9e7-e4e5ddc5e7e6")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 552.45 454.66 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "62676d3f-f0bf-5c85-b4fc-92b305153ab6")
+		(uuid "d21f3f3a-36f3-510b-bbe1-222e40d11bb3")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 355.6 168.91 270)
+		(at 543.56 496.57 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "76e7726b-937d-5e57-be2f-3d37f6c496e7")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 552.45 492.76 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "1e8c3d96-20b6-5907-9af3-9efc4281b12d")
+		(uuid "171f2493-1cca-515b-b0e4-85028cf57241")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 355.6 199.39 270)
+		(at 355.6 168.91 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "ea7328f3-d863-56e8-813f-935a912d7802")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 346.71 165.10 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "fa3747d4-dcc7-5315-9ca8-bb6a21918a02")
+		(uuid "cdaccb0c-59ea-5264-8b69-de41b57617f2")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 355.6 229.87 270)
+		(at 355.6 199.39 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "9a5f263d-23a9-55d6-9dd6-923c09ec0b92")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 346.71 195.58 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "c659eee7-f068-5a5a-9863-93c9b8487cb1")
+		(uuid "9f107ac3-14b0-5f86-ae6c-9ff00a31de20")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 138.43 50.8 180)
+		(at 355.6 229.87 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "4d63daf9-5ded-55d9-b6d0-6a4a1ac52ec2")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 346.71 226.06 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "5e461cab-745b-5bb0-8f0c-052258b7f6c3")
+		(uuid "8fade7f8-6d55-5997-b407-8c4efbfe9dbd")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 139.7 199.39 270)
+		(at 138.43 50.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "916f1f11-1159-5f7e-876a-aaf9814f0095")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 129.54 45.72 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "0cdf3d43-7128-54a0-a6a5-c23148262a39")
+		(uuid "441e7a1c-c4f3-575a-ae49-81b771287583")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 281.94 177.8 270)
+		(at 139.7 199.39 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "d70a0077-aaa3-5788-866f-d406657cfb5c")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 130.81 195.58 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "ba42f6d4-2e8f-5a8f-9bc5-7eecff3c70ba")
+		(uuid "f951a294-4333-5eb6-ae32-8a971ccc4f45")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 281.94 180.34 180)
+		(at 281.94 177.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "3a4d6182-8b1a-5dc1-a7ba-0eae93b1590e")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 273.05 171.45 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "74f5eec6-6c60-5f78-bc1f-53fe37d9817d")
+		(uuid "e5002fa8-8903-52f8-991f-695e8da3e35a")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 76.2 271.78 270)
+		(at 281.94 180.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "f4c9a8d5-585c-596c-bfd1-e1f9089b6792")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 273.05 180.34 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "3d9b238f-560c-5075-9ceb-a6c78b6550a7")
+		(uuid "38ff7fad-c65b-5ce0-a20f-532d778f3e2e")
+	)
+  (global_label "+3V3"
+		(shape passive)
+		(at 76.2 271.78 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "3612cb6b-75b1-5e78-9477-1208fe63b9e2")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 67.31 267.97 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "f666682c-e4d0-5a76-a5de-e055983c5de5")
 	)
   (global_label "+3V3"
 		(shape passive)
@@ -13715,58 +13871,124 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "f8559a6d-80ec-5dca-9290-80e40062d38f")
+		(uuid "672781e4-068b-5ccc-8f57-6dcc2ab9e54f")
 	)
-  (global_label "+3V3"
-		(shape passive)
-		(at 76.2 119.38 270)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 234.95 337.82 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "b756ed2b-ae6a-5bc8-8d83-360d6c047702")
+		(uuid "0106d945-09ba-523d-b523-a3f4e6caef0e")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 76.2 157.48 270)
+		(at 76.2 119.38 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "046dfe00-8a09-5392-81d6-697ac49c3735")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 67.31 115.57 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "6e4fb4b1-fe7e-5c5a-983c-9bfc79df05ed")
+		(uuid "0f21f204-130b-5f94-95ef-f05a9f71e1f8")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 76.2 195.58 270)
+		(at 76.2 157.48 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "4978fe1a-84e9-5eb5-b0eb-be92ddd4f20c")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 67.31 153.67 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "2fc0b0a9-eeb9-5f41-9020-7add585e3672")
+		(uuid "af1ac353-e051-5666-95dd-e6dd6948dabb")
 	)
   (global_label "+3V3"
 		(shape passive)
-		(at 76.2 233.68 270)
+		(at 76.2 195.58 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "0cff3dc7-a0fb-56f1-95a3-c435dae8fcf6")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 67.31 191.77 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "5c186449-c486-5710-8872-646caaf3f38e")
+		(uuid "81ce6b6d-e603-52c9-b22d-6e63f10cc139")
+	)
+  (global_label "+3V3"
+		(shape passive)
+		(at 76.2 233.68 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "b2ace68e-bf09-5804-a68d-d7cf544bce4d")
+	)
+  (text "+3V3"
+		(exclude_from_sim no)
+		(at 67.31 229.87 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "1e6b22d6-b844-527e-ae9a-cf0ed573c8c9")
 	)
   (global_label "-15V"
 		(shape passive)
-		(at 45.72 93.98 180)
+		(at 45.72 93.98 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "dc0eb3e7-30d8-57b2-b3a9-02de54c519a6")
+	)
+  (text "-15V"
+		(exclude_from_sim no)
+		(at 36.83 93.98 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "c5338d8c-017a-54e6-91e5-c9f46c3096cb")
+		(uuid "6116aecb-9879-59d0-9d0a-00c4bf9afc57")
 	)
   (global_label "-15V"
 		(shape passive)
@@ -13775,58 +13997,124 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "8ed1ddf3-9a1b-57a2-adec-207b6036acb7")
+		(uuid "6b331c93-d2a0-5eac-98cd-e14887791856")
+	)
+  (text "-15V"
+		(exclude_from_sim no)
+		(at 560.07 355.60 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "cd6793ee-18a7-5818-b61c-cfe6c1a18783")
 	)
   (global_label "/+5V_MCU"
 		(shape passive)
-		(at 81.28 46.99 270)
+		(at 81.28 46.99 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "37cf870e-69dc-56b5-bcff-00fe6bd1a722")
+	)
+  (text "/+5V_MCU"
+		(exclude_from_sim no)
+		(at 69.85 43.18 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "ba53b714-9bbb-5c8c-8e86-43d66551b221")
+		(uuid "3a550200-ddab-5dc0-b836-6c90611b7d1e")
 	)
   (global_label "/+5V_MCU"
 		(shape passive)
-		(at 281.94 228.6 90)
+		(at 281.94 228.6 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "fb7eb05c-b113-519d-a182-757abf9e1bbb")
+	)
+  (text "/+5V_MCU"
+		(exclude_from_sim no)
+		(at 265.43 232.41 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "8b165fe1-0c7a-5776-84bb-471cb6b5e19b")
+		(uuid "ec2edc5c-5e23-5487-b3fb-aca78ee7565c")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 485.14 435.61 90)
+		(at 485.14 435.61 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "19f26f70-fc46-5d43-b21b-2eb5f8ec2045")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 497.84 439.42 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "cee8369f-8206-53db-bf91-e606900111e7")
+		(uuid "786c1a44-20ee-59ea-9166-845863baeb82")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 485.14 473.71 90)
+		(at 485.14 473.71 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "599cc779-3338-58c6-9a68-289f0356ef31")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 497.84 477.52 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "0d733ad9-5d50-5622-86ff-cc686af61fc1")
+		(uuid "1a4697d6-5f73-517b-925c-ee1dfc0e8841")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 485.14 511.81 90)
+		(at 485.14 511.81 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "190546bf-83d3-5a34-8594-05aad66e263d")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 497.84 515.62 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "7e74112c-e264-56c0-9a03-92e42321ec8a")
+		(uuid "beb48726-2c88-52fd-be6b-d77ac274fecc")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
@@ -13835,8 +14123,19 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "f98e4f89-7702-5ec1-9349-438ca8f1d85a")
+		(uuid "c9e4ee88-b5a9-521a-9729-99e71316a5ee")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 311.15 553.72 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "6e32a6bc-47e1-5d81-b668-e0159bbad13c")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
@@ -13845,8 +14144,19 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "64f6e54f-b8c3-5a73-ac2c-5066a215a5b2")
+		(uuid "265ff64d-733d-502e-a60a-d17e9ff7a5bb")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 384.81 553.72 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "814bd276-ae9b-5d19-95b8-94ec46c65f77")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
@@ -13855,8 +14165,19 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "eb7c18a1-52f9-5212-a510-dda1f13f98e8")
+		(uuid "859dc872-9e02-52d1-8b95-5be7701fdebf")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 692.15 553.72 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "13c9ad67-0996-59a7-a912-bfe12b4825a4")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
@@ -13865,8 +14186,19 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "a690ffc4-e760-5581-aa4a-4f3697d49686")
+		(uuid "a93be304-09dc-5364-af27-3fcf258ebc77")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 618.49 553.72 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "ad8b2502-9d22-5198-9580-36b037bc4999")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
@@ -13875,8 +14207,19 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "494ca2fa-1a4c-5466-a8d6-f77cb79c471d")
+		(uuid "c9824419-7c29-5aee-9362-ff431ecebcf9")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 196.85 553.72 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "4c630e7c-86ce-5bec-996b-0765ccb92ea1")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
@@ -13885,8 +14228,19 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "ab33cad2-34e6-57c4-a4c7-05cb9b8d4ac7")
+		(uuid "e5b148c3-8ac7-5dd1-9701-336a8d21c01d")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 504.19 553.72 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "493a0e3c-bf41-51ae-9823-9bafc30bb7e6")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
@@ -13895,78 +14249,166 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "f1aca407-e70c-5622-aa9b-bfdea29fe0a6")
+		(uuid "b1411e30-e845-5b44-99be-ec7d05871371")
 	)
-  (global_label "5V GND Buck"
-		(shape passive)
-		(at 45.72 53.34 180)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 226.06 195.58 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "d1c1f867-ea2a-5c03-8c9d-6a49a941e7a6")
+		(uuid "ade65adf-0d24-5690-a826-c2ef62ec1fca")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 541.02 149.86 180)
+		(at 45.72 53.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "e509bd9a-cfdd-5a07-be0b-2d60a68d6652")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 33.02 53.34 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "5e97f14b-4265-5033-8c1d-8800dd4714ae")
+		(uuid "34073b47-f89e-592d-bd31-d37992003afc")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 541.02 200.66 180)
+		(at 541.02 149.86 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "172c7c71-1edf-53cd-802c-78e8a353e896")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 528.32 149.86 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "e6005ddb-7f71-55b0-a833-100205abdadb")
+		(uuid "d772bb66-5c64-5e6b-a4e9-a69e820c9570")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 774.70 538.48 180)
+		(at 541.02 200.66 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "d7e84921-3e36-5fd2-8c2f-15575bd2bf04")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 528.32 200.66 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "93e2b275-e5a8-5d50-be69-564a2d81eda0")
+		(uuid "9182d73a-2311-56cf-8bba-139974cc4ccd")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 581.66 443.23 90)
+		(at 774.70 538.48 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "e0b25e64-c2cd-5e2d-98af-078ceccb7ff6")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 762.00 538.48 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "a4619713-c795-51a6-8b1b-d302967232d1")
+		(uuid "c6b94900-7a80-5578-860b-1d8e9c22c0f8")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 581.66 481.33 90)
+		(at 581.66 443.23 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "05579feb-d759-528d-b42c-7eca8be20f45")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 594.36 447.04 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "f641351f-ec90-5747-a52a-91d2f88ca0eb")
+		(uuid "4b21dd32-c1c4-5a15-9cef-db1ed2d26861")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 581.66 519.43 90)
+		(at 581.66 481.33 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "7986bdaa-73c1-534a-b978-14691787f11b")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 594.36 485.14 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "a604899f-780a-5e50-89ae-8d96d008533b")
+		(uuid "17994669-0743-533a-bdff-0e616064de0e")
+	)
+  (global_label "5V GND Buck"
+		(shape passive)
+		(at 581.66 519.43 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "a102595a-feca-5f73-b2a0-679ec3139d72")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 594.36 520.70 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "2c82469e-743e-5942-8395-a63a4e15d2c8")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
@@ -13975,298 +14417,628 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "b28e2f20-f846-58ea-951a-7c768513c5ec")
+		(uuid "5e2c7ea0-21b7-540f-893f-5c2886a502ef")
 	)
-  (global_label "5V GND Buck"
-		(shape passive)
-		(at 281.94 231.14 90)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 189.23 71.12 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "fe4dc55a-30d1-5022-83c5-115182bc44be")
+		(uuid "8be14fe0-c6e7-508c-b4fc-5465bdd38c95")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 327.66 177.8 270)
+		(at 281.94 231.14 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "fdcdc759-fd19-53f3-a8e7-758869063db4")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 264.16 237.49 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "fcbef09d-5674-5ac9-b600-5b4e38504e38")
+		(uuid "41693829-1fe8-5fc7-b7c4-bc2dc2ef2944")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 327.66 228.6 90)
+		(at 327.66 177.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "e698afcc-e1f8-5604-b0d9-49b6767a847a")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 314.96 171.45 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "dd1481eb-0c6b-5dd7-8c6f-db054e9c2f2c")
+		(uuid "1e96b4e6-7805-5dee-b8e2-77ea30efee51")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 327.66 231.14 90)
+		(at 327.66 228.6 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "c215d7e0-329e-5a4a-afd5-c1c04eae7ea0")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 314.96 232.41 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "6b0f5d7a-69ac-5a08-89f4-05043fa85b8e")
+		(uuid "c77e9108-7b9a-5a17-ad50-c0a5ac86fe83")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 76.2 287.02 90)
+		(at 327.66 231.14 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "335c8ea3-e5fe-562a-b848-dda58a47136c")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 314.96 242.57 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "4f1943d6-64aa-503e-a6f7-dd99d09fdd02")
+		(uuid "ef323979-f82e-5855-8112-faad31fcd24b")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 439.42 434.34 180)
+		(at 76.2 287.02 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "d1a2c7b2-d691-5246-83cb-4e8eb604d3f9")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 63.50 290.83 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "f0cdf04a-b798-50d6-aa4b-3621da225cdd")
+		(uuid "33711b96-b592-5372-82f1-ba6c9c1eb723")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 447.04 441.96 90)
+		(at 439.42 434.34 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "d75657a5-db22-554a-8fbd-cefb07e0d0e6")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 426.72 434.34 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "7304d4ba-0832-5113-9c60-ddb6fe332f0e")
+		(uuid "d4f0096c-ac21-564c-ab65-bf12dac20540")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 439.42 472.44 180)
+		(at 447.04 441.96 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "98367d26-f312-598f-90d3-e5085f8b4b13")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 469.90 448.31 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "3f52ca76-2d84-57d9-b234-b41c7808fd8c")
+		(uuid "26cde28e-f134-54a2-b006-79fffebce3c0")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 447.04 480.06 90)
+		(at 439.42 472.44 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "60714a89-b87f-55b7-a9f7-2d464be77f80")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 426.72 472.44 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "a0b7e215-f04a-555f-818f-029f6fc5e840")
+		(uuid "d1b89d68-7215-5890-a6e4-52ca69c5ef85")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 439.42 510.54 180)
+		(at 447.04 480.06 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "fe16a6f1-a972-5512-b29a-b536513f020c")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 469.90 486.41 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "917cd634-e832-5f61-b716-618b4d85ac6a")
+		(uuid "118d444e-ac4c-5f7d-b357-8841bc14d032")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 447.04 518.16 90)
+		(at 439.42 510.54 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "cdf63567-386b-5ad9-b9c8-cd4b443e5e6a")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 426.72 510.54 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "3cf4d8e3-da85-58f9-9258-d895cc2380e7")
+		(uuid "d1905534-b22e-508c-91b7-535ffc612081")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 693.42 508 180)
+		(at 447.04 518.16 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "1b24cabe-8812-547f-ae99-84dd3b122df9")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 459.74 521.97 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "7661665a-aca0-5475-9589-3728d8b428c5")
+		(uuid "5297d1ed-c338-521a-9840-4650abdf790a")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 693.42 431.8 180)
+		(at 693.42 508 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "124ab984-6fe4-558f-9eba-6466d4b906bb")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 680.72 508.00 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "eb072638-e6e5-5da1-b783-7f94cbd9dacd")
+		(uuid "c7fe3147-4b1b-51ee-866c-4d6428d43a07")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 693.42 469.9 180)
+		(at 693.42 431.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "da7ecb7c-d127-58bb-950b-bd2e0a21b112")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 680.72 431.80 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "57bc2de7-6186-5a3f-ac67-7c8b29e9ff8d")
+		(uuid "b15bedae-baa9-5319-afed-9d8cb0f13fa1")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 76.2 134.62 90)
+		(at 693.42 469.9 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "0ec0ae43-bfe1-50b0-94ca-5e724a93ccf8")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 680.72 469.90 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "983d1531-8b72-5b30-88fc-a31fbadb799f")
+		(uuid "c0c31b3f-f4e7-5463-b14b-3c28efd07b76")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 76.2 172.72 90)
+		(at 76.2 134.62 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "bdeba059-9296-56c3-ac81-036b2228bd7e")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 63.50 138.43 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "b9177e5f-cc55-5974-a78b-c46a8594003b")
+		(uuid "11bcd5f7-3be4-5459-ba56-e4c6362f8b29")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 76.2 210.82 90)
+		(at 76.2 172.72 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "ccdf1f63-4322-5b3f-882a-0203bd5f8ecb")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 63.50 176.53 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "2e0e9409-b9a3-5671-b142-838b827b9805")
+		(uuid "60094232-f422-59ab-b415-3fdb84d4d7ec")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 76.2 248.92 90)
+		(at 76.2 210.82 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "5c995103-39dc-5ad3-893a-6014c8e3410b")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 63.50 214.63 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "06f9b6c0-0713-528d-9b99-85b0d4df9be8")
+		(uuid "addcf784-3212-5fa8-b548-aa68d64269a3")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 243.84 546.10 90)
+		(at 76.2 248.92 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "23fed9ba-701f-5bf5-a9c5-e92a1b71f252")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 63.50 252.73 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "7c142c5a-32f5-576c-a73a-55506cb6ef5c")
+		(uuid "196165cb-b555-5512-a6b2-8dfcfe5a4c24")
 	)
   (global_label "5V GND Buck"
 		(shape passive)
-		(at 551.18 546.10 90)
+		(at 243.84 546.10 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "681de792-96c0-598b-851a-5631dea3c543")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 231.14 552.45 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "a47bcbb2-d3f7-53eb-a1e6-4d96d647cd82")
+		(uuid "a6b33268-ef6a-5416-be51-8493b4313bc2")
+	)
+  (global_label "5V GND Buck"
+		(shape passive)
+		(at 551.18 546.10 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "0c465543-e749-510c-b347-22aaa57905d4")
+	)
+  (text "5V GND Buck"
+		(exclude_from_sim no)
+		(at 563.88 549.91 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "0db7e2d0-88ce-59d2-8230-64c4ac7bba42")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 107.95 50.8 180)
+		(at 107.95 50.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "b0664c30-f420-58c0-9664-efcf2e65d8f5")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 87.63 58.42 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "84c9168c-c862-514a-9553-700aa8b17726")
+		(uuid "7be37653-7e6d-5c9e-8e38-03bd9ef9d2e2")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 505.46 321.31 90)
+		(at 505.46 321.31 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "484da6bd-34a7-543a-99ea-314a379d2d5d")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 525.78 325.12 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "88d4378a-f3a2-5bd0-8d0b-1ace63c47d3a")
+		(uuid "66b2fc6b-e388-5ee2-aadd-d2ef60489e8d")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 355.6 334.01 90)
+		(at 355.6 334.01 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "a8588ace-563e-5c9b-be90-f630c157a898")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 386.08 335.28 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "4a88c107-2c2b-5761-92b1-61d41cf85eb5")
+		(uuid "99d284d7-3539-51a3-ba59-89f6aa4bd456")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 355.6 384.81 90)
+		(at 355.6 384.81 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "cb8fd9dc-753a-5419-8699-34a3b19aac4e")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 386.08 396.24 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "211d3f31-48f0-57be-b39f-e4120f09c98b")
+		(uuid "dd80478c-f485-5890-b290-8971aab25045")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 111.76 95.25 90)
+		(at 111.76 95.25 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "1436b6ec-2c1b-5628-8813-bef27850ecc8")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 91.44 99.06 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "0a32c90a-711c-5c21-b6aa-e2ecbdccde85")
+		(uuid "63dc36a2-6110-5dc6-b1e3-fc16f26fd7f9")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 45.72 91.44 180)
+		(at 45.72 91.44 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "da33ea75-47ea-5c82-91d8-ae5ac2b711d3")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 25.40 99.06 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "1c5727f7-b2f1-53a2-844b-dc927c11d3b8")
+		(uuid "d14975db-51a5-5620-a5cd-b45a8156cb6f")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 449.58 392.43 90)
+		(at 449.58 392.43 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "52b85d6a-d10d-5b9d-8d61-1e5c0a1be1e0")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 474.98 396.24 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "6bfe6ea0-86c5-554b-ad94-08d4073b422a")
+		(uuid "6e4bd95c-8d91-5760-ba0a-201567a7361d")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 168.91 71.12 180)
+		(at 168.91 71.12 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "cd4d01cc-4c85-5bbb-b9fe-cc48b06ec7b6")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 123.19 71.12 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "b21650bd-5b07-5498-b85a-95f018667d05")
+		(uuid "457cf15c-5dc7-53e3-9d79-93344c880548")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 445.77 322.58 180)
+		(at 445.77 322.58 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "4424e375-9eac-5aa5-8d25-dad79bca58e2")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 425.45 325.12 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "f51a0548-32e7-5bc0-9efb-cdd60a3fe0d7")
+		(uuid "3fcdbddb-1c32-5a92-8cdf-0ce3069fa2c9")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
@@ -14275,8 +15047,19 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "bc78dc05-1624-5992-9e1a-c48e28dce092")
+		(uuid "46c08627-b2c3-51d5-b4c4-0f53291ccfc0")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 571.50 350.52 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "05043863-160c-5a0f-a75c-4c58f21723e4")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
@@ -14285,8 +15068,19 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "24475946-716a-5a4f-a06c-89497808dbe9")
+		(uuid "628bdd57-0de9-5c53-b4af-ec86e8195f63")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 751.84 358.14 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "0e534ed5-83fc-50d3-959c-7da8ad9dd017")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
@@ -14295,118 +15089,250 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
-		(uuid "7a8dfa2e-f450-5fde-819a-c1490cfdf7e1")
+		(uuid "86061160-26af-5a59-9f90-18f8520fedf3")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 246.38 370.84 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+		)
+		(uuid "2fd697f6-bd4e-509f-baed-702b81456e81")
 	)
   (global_label "AGND (from Galvo Board)"
 		(shape passive)
-		(at 180.34 360.68 180)
+		(at 180.34 360.68 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "4c2317fd-9a8d-5f4c-b882-0db668bd9d7f")
+	)
+  (text "AGND (from Galvo Board)"
+		(exclude_from_sim no)
+		(at 160.02 360.68 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "4bd27547-933a-5eba-9b7a-8be716c11f38")
+		(uuid "e792e2eb-138d-5f37-97bd-f296aa1bfaf1")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 45.72 50.8 180)
+		(at 45.72 50.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "6e917f88-f31e-5c18-8093-8cf5074c7621")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 34.29 48.26 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "cef30c16-9373-5cf3-8687-75ce0aa0de83")
+		(uuid "041ef73c-723c-5706-9653-a1efb64cb657")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 541.02 152.4 180)
+		(at 541.02 152.4 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "29df7609-5a7b-5d12-9e75-388ad7dd82ed")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 529.59 160.02 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "b94cfae1-babf-5cfb-987c-3311df7f9e1f")
+		(uuid "f058dd54-57fa-599e-b14c-9e6690dbad61")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 541.02 203.2 180)
+		(at 541.02 203.2 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "9d0304be-384b-554e-b97b-2dbb24b0d03f")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 529.59 208.28 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "7cec4840-bda4-5bc4-b773-4be17bc20388")
+		(uuid "2cb27b05-10ed-5b97-a6a6-59d7b54685ce")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 323.85 523.24 180)
+		(at 323.85 523.24 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "f95362d6-dd12-57ed-a4c6-6ed5fd49f44c")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 312.42 523.24 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "bc00a005-5dc1-5c75-b7d6-3dd00fad4bb2")
+		(uuid "9a009392-0677-50b2-864b-366d1e32186a")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 143.51 535.94 180)
+		(at 143.51 535.94 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "8dc11828-8396-593f-b9ab-a83f3b76d63f")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 132.08 535.94 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "ce0ea4d9-d8e8-567e-a756-a793fb9b4d1f")
+		(uuid "d6ee1146-ebc0-501c-a05e-1b1f54d071c7")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 450.85 535.94 180)
+		(at 450.85 535.94 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "7556d60c-8c4b-502b-b462-91f787dd6ffb")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 439.42 535.94 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "bc94d582-b733-5785-b9da-5ccf23c77d67")
+		(uuid "515a3daa-26c3-5f1b-af48-96073835e8bc")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 631.19 523.24 180)
+		(at 631.19 523.24 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "c8b2f833-a488-56ae-a203-a257b84e3e5f")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 619.76 523.24 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "6927bb91-60a1-5003-af92-356fe89f9b4d")
+		(uuid "3acc49be-21c9-56a6-8264-c6838639cc27")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 233.68 530.86 180)
+		(at 233.68 530.86 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "b1b9489f-1528-5291-b67a-7cf46e7121ee")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 222.25 530.86 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "95e34dbe-649a-513b-bf53-777ea0ea2f8b")
+		(uuid "f1a1ed69-779a-5571-a9bd-42776a5af534")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 246.38 525.78 270)
+		(at 246.38 525.78 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "97fbe802-66af-5db2-aedf-4ebd024191fa")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 234.95 521.97 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "afe9acb7-7a9a-5a11-b266-132bff7aea0f")
+		(uuid "ce3ad9e3-1e3f-5d1a-85c2-43a6d2df8b72")
 	)
   (global_label "Buck +5V"
 		(shape passive)
-		(at 553.72 525.78 270)
+		(at 553.72 525.78 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(hide yes)
+		)
+		(uuid "d7e441ca-ded3-585b-9692-d1e6240f9830")
+	)
+  (text "Buck +5V"
+		(exclude_from_sim no)
+		(at 565.15 521.97 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 		)
-		(uuid "49fa8606-6ab1-5d03-ad14-97595c2082df")
+		(uuid "0d5e3659-4c60-5cc4-a249-9f2c49652b9d")
 	)
   (symbol
 		(lib_id "power:PWR_FLAG")
@@ -14492,6 +15418,7 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
 		(uuid "3327433a-dc81-5a82-8abb-58660c54cd71")
 	)
@@ -14579,6 +15506,7 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
 		(uuid "0cf3b21c-76c5-51a7-9105-929638656342")
 	)
@@ -14666,6 +15594,7 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
 		(uuid "cca1ebc2-e8be-567d-8c1e-39f67d5a17ee")
 	)
@@ -14753,6 +15682,7 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
 		(uuid "478cd402-bb4d-5f91-a450-b525d9c26ae1")
 	)
@@ -14840,6 +15770,7 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
 		(uuid "926b1c37-9aa9-5846-ba2f-cc69bf76ed94")
 	)
@@ -14927,6 +15858,7 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
 		(uuid "820675a0-1b4a-5867-9a18-6df5c4c381dd")
 	)
@@ -15014,31 +15946,29 @@
 			(font
 				(size 1 1)
 			)
+			(hide yes)
 		)
 		(uuid "528b8522-dbb5-5995-8784-fd500eb34d99")
 	)
-  (no_connect (at 111.76 87.63) (uuid "ec9804c0-4be3-5bd5-9b51-c150bc89ed51"))
-  (no_connect (at 449.58 372.11) (uuid "98771a53-cb44-5a36-9044-a19619819615"))
-  (no_connect (at 327.66 210.82) (uuid "e5209f0f-d0c7-5a4b-9e34-124d63fd8c84"))
   (no_connect (at 281.94 208.28) (uuid "038645c5-322e-5307-a4e5-fcd943cc8e99"))
-  (no_connect (at 281.94 185.42) (uuid "782bfb88-8703-5b78-8245-23b6318ea638"))
-  (no_connect (at 281.94 223.52) (uuid "2dec825c-eb68-57f3-ae6c-a9a62facf65e"))
-  (no_connect (at 281.94 195.58) (uuid "b2650cce-0339-5b4a-9ad5-e35306c43410"))
-  (no_connect (at 327.66 226.06) (uuid "073731eb-6d14-589d-b1c2-7937b5008ece"))
-  (no_connect (at 327.66 223.52) (uuid "1aa549a8-7425-5933-a041-b10e731204c5"))
-  (no_connect (at 327.66 208.28) (uuid "06c3f776-8a49-5373-abd7-a1eae70df9d8"))
-  (no_connect (at 327.66 205.74) (uuid "64cc5d9d-1612-5715-9102-76bba91018b4"))
-  (no_connect (at 327.66 203.2) (uuid "54364bc7-ac19-5d53-b801-255d269ed692"))
-  (no_connect (at 327.66 195.58) (uuid "2dae013f-c716-592a-b8ab-2ac03ef1ad65"))
-  (no_connect (at 327.66 193.04) (uuid "407b0e7c-f14a-5204-becc-29c33749513e"))
-  (no_connect (at 327.66 180.34) (uuid "a189eafc-a612-5fb7-8cf5-e40502e627a6"))
-  (no_connect (at 327.66 182.88) (uuid "c6df158d-9150-5640-87b3-8a6a806e48a8"))
-  (no_connect (at 327.66 213.36) (uuid "d6802196-7263-5e04-860f-03415a3648d1"))
   (no_connect (at 281.94 210.82) (uuid "f2e68270-8f74-5d31-95ed-fc55e9dc0056"))
-  (no_connect (at 327.66 218.44) (uuid "e6da47e4-41fa-5577-85ba-f14a8e7dbf07"))
-  (no_connect (at 327.66 215.9) (uuid "66fb05a5-8d6b-5130-b43d-20e7b7ff7cdb"))
+  (no_connect (at 281.94 223.52) (uuid "2dec825c-eb68-57f3-ae6c-a9a62facf65e"))
   (no_connect (at 281.94 182.88) (uuid "9f415a57-bf0d-52ca-b5c8-5a8233705bba"))
-  (no_connect (at 551.18 358.14) (uuid "bc7ec279-d303-5a20-bc49-43834e7d6946"))
+  (no_connect (at 281.94 185.42) (uuid "782bfb88-8703-5b78-8245-23b6318ea638"))
+  (no_connect (at 281.94 195.58) (uuid "b2650cce-0339-5b4a-9ad5-e35306c43410"))
+  (no_connect (at 327.66 203.2) (uuid "54364bc7-ac19-5d53-b801-255d269ed692"))
+  (no_connect (at 327.66 205.74) (uuid "64cc5d9d-1612-5715-9102-76bba91018b4"))
+  (no_connect (at 327.66 208.28) (uuid "06c3f776-8a49-5373-abd7-a1eae70df9d8"))
+  (no_connect (at 327.66 210.82) (uuid "e5209f0f-d0c7-5a4b-9e34-124d63fd8c84"))
+  (no_connect (at 327.66 213.36) (uuid "d6802196-7263-5e04-860f-03415a3648d1"))
+  (no_connect (at 327.66 215.9) (uuid "66fb05a5-8d6b-5130-b43d-20e7b7ff7cdb"))
+  (no_connect (at 327.66 218.44) (uuid "e6da47e4-41fa-5577-85ba-f14a8e7dbf07"))
+  (no_connect (at 327.66 223.52) (uuid "1aa549a8-7425-5933-a041-b10e731204c5"))
+  (no_connect (at 327.66 180.34) (uuid "a189eafc-a612-5fb7-8cf5-e40502e627a6"))
+  (no_connect (at 327.66 226.06) (uuid "073731eb-6d14-589d-b1c2-7937b5008ece"))
+  (no_connect (at 327.66 182.88) (uuid "c6df158d-9150-5640-87b3-8a6a806e48a8"))
+  (no_connect (at 327.66 193.04) (uuid "407b0e7c-f14a-5204-becc-29c33749513e"))
+  (no_connect (at 327.66 195.58) (uuid "2dae013f-c716-592a-b8ab-2ac03ef1ad65"))
   (no_connect (at 439.42 426.72) (uuid "b31e9a4a-25ae-5c51-ac7a-b20ad1c7a368"))
   (no_connect (at 439.42 436.88) (uuid "00bc9b73-af8b-5a39-8984-ed0d31f6fdca"))
   (no_connect (at 439.42 464.82) (uuid "d01ca99e-4669-5912-8a39-96697c260286"))
@@ -15457,7 +16387,7 @@
 	)
   (wire
 		(pts
-			(xy 214.63 179.07) (xy 214.63 186.69)
+			(xy 214.63 176.53) (xy 214.63 186.69)
 		)
 		(stroke
 			(width 0)
@@ -15467,7 +16397,7 @@
 	)
   (wire
 		(pts
-			(xy 214.63 179.07) (xy 326.39 179.07)
+			(xy 214.63 176.53) (xy 326.39 176.53)
 		)
 		(stroke
 			(width 0)
@@ -15517,7 +16447,7 @@
 	)
   (wire
 		(pts
-			(xy 217.17 176.53) (xy 217.17 185.42)
+			(xy 217.17 175.26) (xy 217.17 185.42)
 		)
 		(stroke
 			(width 0)
@@ -15527,7 +16457,7 @@
 	)
   (wire
 		(pts
-			(xy 217.17 176.53) (xy 328.93 176.53)
+			(xy 217.17 175.26) (xy 328.93 175.26)
 		)
 		(stroke
 			(width 0)
@@ -15977,7 +16907,7 @@
 	)
   (wire
 		(pts
-			(xy 326.39 179.07) (xy 326.39 189.23)
+			(xy 326.39 176.53) (xy 326.39 189.23)
 		)
 		(stroke
 			(width 0)
@@ -16057,7 +16987,7 @@
 	)
   (wire
 		(pts
-			(xy 328.93 176.53) (xy 328.93 185.42)
+			(xy 328.93 175.26) (xy 328.93 185.42)
 		)
 		(stroke
 			(width 0)
