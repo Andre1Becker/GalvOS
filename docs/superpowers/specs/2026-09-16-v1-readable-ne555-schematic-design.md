@@ -13,6 +13,9 @@ by the repository netlists. The V1 source schematic remains unchanged.
   `hardware/schematics/Laser Controller_v1_no_buck_converter.kicad_sch`
 - Machine-readable circuit source for the two implemented timer blocks:
   `hardware/schematics/KiCad NetList - Laser Controller.net`
+- Graphical donor for the timer symbol instances and embedded library
+  definitions, which are not present in an exported netlist:
+  `hardware/schematics/Laser Controllerv2_only_for_pcb_test.kicad_sch`
 - Human-readable functional cross-check:
   `hardware/netlist.txt`
 - Existing deterministic wire-routing implementation to reuse:
@@ -51,15 +54,15 @@ unconnected MCU pins become members of the timer circuits.
 Add both complete timer functions from the machine-readable KiCad netlist:
 
 1. **Scan-fail detector**
-   - NE555 timer `U_SCAN1` and its timing, trigger, control, supply-decoupling,
-     clamp, and status-level interface components.
+   - NE555 timer `U_SCAN1` and its timing, trigger, control, and clamp
+     components.
    - Trigger input derived from the DAC signal as specified by the source
      netlist.
-   - MCU status output on GPIO39 through the source netlist's 3.3 V interface.
+   - Timer output on MCU GPIO39 exactly as specified by the source netlist.
 
 2. **Hardware watchdog**
-   - NE555 timer `U_WD1` and its timing, trigger, control, supply-decoupling,
-     clamp, and SSR-control components.
+   - NE555 timer `U_WD1` and its timing, trigger, control, clamp, and
+     SSR-control components.
    - MCU heartbeat input on GPIO14.
    - Reset/control input on GPIO38.
    - Watchdog output through the defined series resistor to the two-pin SSR
@@ -134,10 +137,11 @@ subgraph definition in the V1 generator so the proven generic geometry and
 routing code remains shared.
 
 Build the output from a copy of the V1 source. Import only the timer symbols,
-supporting components, required library definitions, and their electrical
-relationships from the machine-readable source. Generate stable UUIDs for
-new schematic objects. Running the generator twice with identical inputs must
-produce byte-identical output and the same verification report.
+supporting components, and required embedded library definitions from the V2
+graphical donor. Derive and validate their electrical relationships against
+the machine-readable netlist. Generate stable UUIDs for new schematic
+objects. Running the generator twice with identical inputs must produce
+byte-identical output and the same verification report.
 
 Do not use `kicad-sch-api` for this revision unless a disposable KiCad 10
 round-trip proves exact compatibility first. The repository's existing
