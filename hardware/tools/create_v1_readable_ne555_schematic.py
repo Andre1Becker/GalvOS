@@ -43,6 +43,7 @@ from hardware.tools.create_visible_wire_schematic import (
     _wire_segments,
     _wire_source,
     route_tree,
+    segments_conflict,
     translate_object,
 )
 
@@ -539,7 +540,9 @@ def assert_no_wire_body_collisions(text: str) -> None:
                     )
                     if not segment_intersects_box(segment, inner):
                         continue
-                violations.append(f"wire crosses {reference} body")
+                violations.append(
+                    f"wire {segment} crosses {reference} body"
+                )
     if violations:
         raise ValueError("; ".join(sorted(set(violations))))
 
@@ -553,14 +556,36 @@ def _boxes_overlap(left, right) -> bool:
     )
 
 
-def _power_label_box(name: str, point):
-    half_width = GRID * Decimal(max(3, (len(name) + 2) // 2))
+def _power_label_box(name: str, point, angle: int = 0):
+    width = GRID * Decimal(max(6, len(name) + 2)) / Decimal("2")
     half_height = GRID
+    normalized = angle % 360
+    if normalized == 0:
+        return (
+            point[0] - width,
+            point[1] - half_height,
+            point[0],
+            point[1] + half_height,
+        )
+    if normalized == 180:
+        return (
+            point[0],
+            point[1] - half_height,
+            point[0] + width,
+            point[1] + half_height,
+        )
+    if normalized == 90:
+        return (
+            point[0] - half_height,
+            point[1] - width,
+            point[0] + half_height,
+            point[1],
+        )
     return (
-        point[0] - half_width,
-        point[1] - half_height,
-        point[0] + half_width,
-        point[1] + half_height,
+        point[0] - half_height,
+        point[1],
+        point[0] + half_height,
+        point[1] + width,
     )
 
 
@@ -570,11 +595,49 @@ def _power_label_routes(
     centers,
     fixed_boxes,
     blocked_wires=(),
+    body_boxes=None,
 ):
     objects = []
     segments = []
     label_boxes = []
     label_index = 0
+    body_boxes = body_boxes or {}
+
+    def label_clear(label_box, pin, attachment) -> bool:
+        if any(
+            _boxes_overlap(label_box, box)
+            for box in [*fixed_boxes, *label_boxes]
+        ):
+            return False
+        if any(
+            label_box[0] < other[0] < label_box[2]
+            and label_box[1] < other[1] < label_box[3]
+            for other_pin, other in endpoints.items()
+            if other_pin != pin
+        ):
+            return False
+        return not any(
+            segment_intersects_box(segment, label_box)
+            and attachment not in segment
+            for segment in [*blocked_wires, *segments]
+        )
+
+    def route_hits_fixed(candidate_segments, pin, point) -> bool:
+        own_body = body_boxes.get(pin[0])
+        for segment in candidate_segments:
+            for box in fixed_boxes:
+                if not segment_intersects_box(segment, box):
+                    continue
+                if box == own_body and point in segment:
+                    inner = (
+                        box[0] + Decimal("0.01"), box[1] + Decimal("0.01"),
+                        box[2] - Decimal("0.01"), box[3] - Decimal("0.01"),
+                    )
+                    if not segment_intersects_box(segment, inner):
+                        continue
+                return True
+        return False
+
     for name, pins in sorted(expected_nets.items()):
         if name not in POWER_NET_NAMES:
             continue
@@ -583,72 +646,112 @@ def _power_label_routes(
             center = centers[pin[0]]
             dx, dy = point[0] - center[0], point[1] - center[1]
             if abs(dx) >= abs(dy):
-                outward = (Decimal("1") if dx >= 0 else Decimal("-1"), Decimal("0"))
-                horizontal_sides = (outward[0], -outward[0])
+                outward = (
+                    Decimal("1") if dx >= 0 else Decimal("-1"),
+                    Decimal("0"),
+                )
+                sides = (outward[0], -outward[0])
             else:
-                outward = (Decimal("0"), Decimal("1") if dy >= 0 else Decimal("-1"))
+                outward = (
+                    Decimal("0"),
+                    Decimal("1") if dy >= 0 else Decimal("-1"),
+                )
                 preferred = Decimal("-1") if point[0] < Decimal("420") else Decimal("1")
-                horizontal_sides = (preferred, -preferred)
+                sides = (preferred, -preferred)
 
             chosen = None
-            half_width = _power_label_box(name, (Decimal("0"), Decimal("0")))[2]
-            for side in horizontal_sides:
-                for distance in (4, 8, 12, 16, 24):
-                    for lane in (0, 2, -2, 4, -4, 6, -6, 8, -8, 12, -12):
-                        escape = (
-                            point[0] + outward[0] * GRID * 3,
-                            point[1] + outward[1] * GRID * 3,
+            label_clearance = GRID * Decimal(max(3, (len(name) + 3) // 2))
+            if chosen is None:
+                for side in sides:
+                    angle = 180 if side > 0 else 0
+                    escape_directions = tuple(
+                        dict.fromkeys(
+                            (
+                                outward,
+                                (side, Decimal("0")),
+                                (-side, Decimal("0")),
+                                (Decimal("0"), Decimal("1")),
+                                (Decimal("0"), Decimal("-1")),
+                            )
                         )
-                        anchor = (
-                            point[0] + side * (half_width + GRID * distance),
-                            escape[1] + GRID * lane,
-                        )
-                        candidate_segments = ()
-                        label_box = _power_label_box(name, anchor)
-                        if any(
-                            _boxes_overlap(label_box, box)
-                            for box in [*fixed_boxes, *label_boxes]
-                        ):
-                            continue
-                        if any(
-                            label_box[0] <= other[0] <= label_box[2]
-                            and label_box[1] <= other[1] <= label_box[3]
-                            for other_pin, other in endpoints.items()
-                            if other_pin != pin
-                        ):
-                            continue
-                        if any(
-                            segment_intersects_box(segment, label_box)
-                            for segment in blocked_wires
-                        ):
-                            continue
-                        chosen = (anchor, candidate_segments, label_box)
-                        break
+                    )
+                    for escape_direction in escape_directions:
+                        for distance in (4, 8, 12, 16, 24, 32, 40, 48):
+                            for lane in (
+                                0, 2, -2, 4, -4, 6, -6, 8, -8,
+                                12, -12, 16, -16, 20, -20, 24, -24,
+                            ):
+                                escape = (
+                                    point[0] + escape_direction[0] * GRID * 3,
+                                    point[1] + escape_direction[1] * GRID * 3,
+                                )
+                                anchor = (
+                                    point[0] + side * (label_clearance + GRID * distance),
+                                    escape[1] + GRID * lane,
+                                )
+                                points = (point, escape, (anchor[0], escape[1]), anchor)
+                                simplified = []
+                                for candidate_point in points:
+                                    if simplified and candidate_point == simplified[-1]:
+                                        continue
+                                    simplified.append(candidate_point)
+                                    while len(simplified) >= 3:
+                                        first, middle, last = simplified[-3:]
+                                        if not (
+                                            first[0] == middle[0] == last[0]
+                                            or first[1] == middle[1] == last[1]
+                                        ):
+                                            break
+                                        simplified.pop(-2)
+                                candidate_segments = tuple(
+                                    (start, end)
+                                    for start, end in zip(simplified, simplified[1:])
+                                    if start != end
+                                )
+                                label_box = _power_label_box(name, anchor, angle)
+                                if not label_clear(label_box, pin, anchor):
+                                    continue
+                                if route_hits_fixed(candidate_segments, pin, point):
+                                    continue
+                                if any(
+                                    _point_on_segment(other, segment)
+                                    for other_pin, other in endpoints.items()
+                                    if other_pin != pin
+                                    for segment in candidate_segments
+                                ):
+                                    continue
+                                if any(
+                                    segments_conflict(segment, obstacle)
+                                    for segment in candidate_segments
+                                    for obstacle in [*blocked_wires, *segments]
+                                ):
+                                    continue
+                                if any(
+                                    segment_intersects_box(segment, box)
+                                    for segment in candidate_segments
+                                    for box in label_boxes
+                                ):
+                                    continue
+                                chosen = (anchor, angle, candidate_segments, label_box)
+                                break
+                            if chosen is not None:
+                                break
+                        if chosen is not None:
+                            break
                     if chosen is not None:
                         break
-                if chosen is not None:
-                    break
+
             if chosen is None:
-                raise ValueError(f"{name} {pin}: no collision-free power-label position")
-            anchor, candidate_segments, label_box = chosen
+                raise ValueError(f"{name} {pin}: no collision-free power-label route")
+            anchor, angle, candidate_segments, label_box = chosen
             objects.append(
                 _label_source(
                     name,
                     label_index,
-                    point,
-                    hidden=True,
-                    global_scope=False,
-                    angle=0,
-                )
-            )
-            objects.append(
-                _label_source(
-                    name,
-                    label_index + 100_000,
                     anchor,
                     hidden=False,
                     global_scope=True,
-                    angle=0,
+                    angle=angle,
                 )
             )
             segments.extend(candidate_segments)
@@ -659,7 +762,11 @@ def _power_label_routes(
 
 def assert_no_power_label_collisions(text: str) -> None:
     document = parse_document(text)
-    fixed = list(_body_boxes(document).values()) + _field_boxes(document)
+    fixed = [
+        (box[0] + Decimal("0.01"), box[1] + Decimal("0.01"),
+         box[2] - Decimal("0.01"), box[3] - Decimal("0.01"))
+        for box in [*_body_boxes(document).values(), *_field_boxes(document)]
+    ]
     labels = []
     for obj in document.objects:
         if obj.kind not in {"global_label", "text"}:
@@ -671,11 +778,15 @@ def assert_no_power_label_collisions(text: str) -> None:
         if name not in POWER_NET_NAMES:
             continue
         point = _point(node)
-        labels.append((name, point, _power_label_box(name, point)))
+        at = _child(node, "at")
+        angle = int(Decimal(str(at[3]))) if at is not None and len(at) > 3 else 0
+        labels.append((name, point, _power_label_box(name, point, angle)))
     violations = []
     for index, (name, point, box) in enumerate(labels):
         if any(_boxes_overlap(box, fixed_box) for fixed_box in fixed):
-            violations.append(f"power label {name!r} overlaps symbol or field")
+            violations.append(
+                f"power label {name!r} at {point} overlaps symbol or field"
+            )
         for other_name, _, other_box in labels[index + 1 :]:
             if _boxes_overlap(box, other_box):
                 violations.append(
@@ -973,30 +1084,38 @@ def build_text(
         if name.startswith("/"):
             staged.append(_hidden_label_source(name, ports[0]))
 
-    power_objects, _, _, power_labels = _power_label_routes(
+    power_objects, power_segments, _, power_labels = _power_label_routes(
         expected_nets,
         endpoints,
         _symbol_centers(staged),
         list(boxes.values()) + _field_boxes(staged),
         [segment for route in routes for segment in route.segments],
+        boxes,
     )
+    for index, segment in enumerate(power_segments):
+        staged.append(_wire_source("power", index, segment))
     for source in power_objects:
         staged.append(source)
 
     present_power_nets = sorted(set(expected_nets) & POWER_FLAG_POSITIONS.keys())
     for index, name in enumerate(present_power_nets, start=1):
         point = POWER_FLAG_POSITIONS[name]
+        label_point = (point[0] + GRID * 2, point[1])
         staged.append(_power_flag_source(power_flag_template, index, point))
+        staged.append(
+            _wire_source(name, 10_000 + index, (point, label_point))
+        )
         staged.append(
             _label_source(
                 name,
                 10_000 + index,
-                point,
-                hidden=True,
-                global_scope=False,
-                angle=90,
+                label_point,
+                hidden=False,
+                global_scope=True,
+                angle=180,
             )
         )
+        power_labels += 1
 
     for pin in sorted(explicit_no_connect_pins):
         staged.append(_no_connect_source(pin, endpoints[pin]))
