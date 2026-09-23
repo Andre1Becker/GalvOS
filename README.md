@@ -1,3 +1,7 @@
+# Disclaimer!
+
+This is a BETA Project ATM. You have been warned. Especially the hardware design and schematics are - let's say - creatively cobbled together. If you know how to improve them, feel free to open a pull request!
+
 # GalvOS
 
 <img width="1800" height="450" alt="90546" src="https://github.com/user-attachments/assets/8de820e4-a9df-43d1-8eac-350729139a18" />
